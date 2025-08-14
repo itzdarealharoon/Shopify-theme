@@ -1,0 +1,37 @@
+{% comment %} Hero — Dark (Aroma Flow) {% endcomment %}
+<section class="hero-dark">
+  {% liquid
+    assign bg = section.settings.image
+    if bg == blank
+      assign bg = 'aroma-hero.jpg' | file_url
+    else
+      assign bg = bg | image_url: width: 2400
+    endif
+  %}
+  <div class="hero-dark__bg" style="background-image:url({{ bg }});"></div>
+
+  <div class="hero-dark__inner">
+    <h1 class="hero-dark__title">{{ section.settings.heading | default: 'Authentic Designer Fragrances' }}</h1>
+    {% if section.settings.subheading != blank %}
+      <p class="hero-dark__sub">{{ section.settings.subheading }}</p>
+    {% endif %}
+    <div style="margin-top:1.2rem;">
+      <a class="btn btn--primary" href="{{ routes.all_products_collection_url }}">{{ section.settings.cta_primary | default: 'Shop All' }}</a>
+      <a class="btn" href="/collections/bestsellers">{{ section.settings.cta_secondary | default: 'Best Sellers' }}</a>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Hero — Dark (Aroma Flow)",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Background image" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Authentic Designer Fragrances" },
+    { "type": "textarea", "id": "subheading", "label": "Subheading", "default": "White labels. Black text. Minimal luxury." },
+    { "type": "text", "id": "cta_primary", "label": "Primary button label", "default": "Shop All" },
+    { "type": "text", "id": "cta_secondary", "label": "Secondary button label", "default": "Best Sellers" }
+  ],
+  "presets": [{ "name": "Hero — Dark (Aroma Flow)" }]
+}
+{% endschema %}
